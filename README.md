@@ -20,10 +20,10 @@ The app shows an article and then closes it on its own. The app shows whether th
 
 | Case | `Html` | Android | iOS | Windows |
 | --- | --- | --- | --- | --- |
-| `null` | Becomes `null` | Cleared | **Old page stays** | <WINDOWS: from CI> |
-| `empty` | Becomes `""` (control) | Cleared | Cleared | <WINDOWS: from CI> |
-| `workaround` | Becomes `null`, binding has `targetNullValue: ""` | Cleared | Cleared | <WINDOWS: from CI> |
+| `null` | Becomes `null` | Cleared | **Old page stays** | see CI |
+| `empty` | Becomes `""` (control) | Cleared | Cleared | see CI |
+| `workaround` | Becomes `null`, binding has `targetNullValue: ""` | Cleared | Cleared | see CI |
 
 Versions: .NET SDK 11.0.100, workload set 11.0.100.1, Microsoft.Maui.Controls 11.0.20. Android API 36.1 emulator, iOS 27.2 simulator.
 
-<CI_RUN_URL>
+https://github.com/TheCodeTraveler/maui-ios-webview-null-html-keeps-page-repro/actions

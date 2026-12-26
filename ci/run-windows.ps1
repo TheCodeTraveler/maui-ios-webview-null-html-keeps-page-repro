@@ -6,6 +6,7 @@ $exe = (Get-ChildItem -Recurse -Filter Repro.exe bin/Release | Select-Object -Fi
 $expected = [ordered]@{
 	'null' = 'cleared=yes'
 	'empty' = 'cleared=yes'
+	'workaround' = 'cleared=yes'
 }
 $failed = $false
 

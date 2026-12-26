@@ -45,7 +45,8 @@ public class ArticlePage : ContentPage
 		this.reproCase = reproCase;
 
 		var source = new HtmlWebViewSource();
-		source.SetBinding(HtmlWebViewSource.HtmlProperty, static (ArticleViewModel x) => x.Html);
+		// The workaround turns null into an empty string
+		source.SetBinding(HtmlWebViewSource.HtmlProperty, static (ArticleViewModel x) => x.Html, targetNullValue: reproCase is "workaround" ? "" : null);
 
 		webView.Navigated += (_, _) => articleLoadedSource.TrySetResult();
 		webView.Source = source;
@@ -70,9 +71,9 @@ public class ArticlePage : ContentPage
 		// The user closes the article
 		viewModel.Html = reproCase switch
 		{
-			// The bug
-			"null" => null,
-			// The control, and the workaround: an empty string instead of null
+			// The bug, and the same with the workaround in the binding
+			"null" or "workaround" => null,
+			// The control
 			"empty" => "",
 			_ => throw new ArgumentException($"Unknown case: {reproCase}")
 		};
@@ -96,9 +97,9 @@ public static class ReproLog
 
 	public static void Write(string message)
 	{
-		var line = $"COOKIEREPRO {message}";
+		var line = $"HTMLREPRO {message}";
 #if ANDROID
-		Android.Util.Log.Info("COOKIEREPRO", line);
+		Android.Util.Log.Info("HTMLREPRO", line);
 #else
 		Console.WriteLine(line);
 #endif

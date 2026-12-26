@@ -28,6 +28,7 @@ jobs:
         include:
           - { leg: clean, case: 'null' }
           - { leg: control, case: empty }
+          - { leg: workaround, case: workaround }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -76,7 +77,7 @@ jobs:
           if-no-files-found: error
 
   ios:
-    name: 'iOS simulator: bug and control'
+    name: 'iOS simulator: bug, control and workaround'
     runs-on: xcode-27
     timeout-minutes: 45
     steps:
@@ -113,7 +114,7 @@ jobs:
           if-no-files-found: error
 
   windows:
-    name: 'Windows: clean for null and empty'
+    name: 'Windows: every case is cleared'
     runs-on: windows-latest
     timeout-minutes: 45
     steps:

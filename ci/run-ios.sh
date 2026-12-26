@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs every case on a new simulator: null keeps the old page, an empty string clears it
+# Runs every case on a new simulator: null keeps the old page, an empty string and the workaround clear it
 set -u -o pipefail
 
 bundle="com.example.nullhtmlrepro"
@@ -14,7 +14,7 @@ trap 'xcrun simctl shutdown "$device"; xcrun simctl delete "$device"' EXIT
 xcrun simctl bootstatus "$device" -b
 
 failed=0
-for case in null empty; do
+for case in null empty workaround; do
     log="results/ios-$case.log"
     # Every case starts fresh
     xcrun simctl uninstall "$device" "$bundle" > /dev/null 2>&1
